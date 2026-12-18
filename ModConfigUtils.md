@@ -1,5 +1,5 @@
 ModConfigUtils is a custom library used by Skulk for its config files. You can import it to any class by putting this at the very top:
-`import me.korbyntalks.modConfigUtils.modConfigUtils;`
+`import me.korbyntalks.modConfigUtils.*;`
 
 
 ## Making your first Config File
