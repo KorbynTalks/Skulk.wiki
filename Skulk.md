@@ -1,6 +1,6 @@
 Skulk is a mod that aims to make Indev 20100223 a lot better by fixing bugs, changing weird behavior, and more. it doesn't aim at an "alternative timeline" kind of mod, just something to improve your experience while keeping everything else mostly the same.
 
-Skulk also provides some stuff to help you mod this version easier without having to go through the pain I went through.
+Skulk also provides some stuff to help you mod in this version easier without having to go through the pain I went through.
 
 ## Current Features
 _All of these features can be toggled on/off or configured using the Config File or in-game Config menu, located in the Options... menu._
