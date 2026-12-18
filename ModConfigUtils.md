@@ -44,7 +44,9 @@ public void onInitialize() {
 
 ## Reference
 ### initializeModConfig(String modName)
-Creates a new Config file inside the Minecraft instances Config directory with your mods name (if it doesn't exist). Example usage:
+Creates a new Config file inside the Minecraft instances Config directory with your mods name (if it doesn't exist). 
+
+Example usage:
 ```
 public static void initializeConfig() throws IOException {
      modConfigUtils.initializeModConfig("myModName");
@@ -56,6 +58,22 @@ public void onInitialize() {
           Config.initializeConfig();
      } catch (IOException e) {
           throw new RuntimeException(e);
+     }
+}
+```
+
+### CreateConfigValue(String value, String modName)
+Creates a Config value. If it already exists inside the Config file, it will do nothing, however you should probably check if it is there with ConfigValueExists(value, modName) to prevent Log Spam.
+
+Example Usage:
+```
+public static String sensitivity = new Value().ConfValue("Sensitivity", 0.25);
+
+public static void initializeConfig() throws IOException {
+     if(!modConfigUtils.ConfigValueExists(sensitivity, "myModName")) {
+          modConfigUtils.CreateConfigValue(sensitivity, "myModName");
+     } else {
+          sensitivity = modConfigUtils.ReadConfigValue(sensitivity, "myModName");
      }
 }
 ```
