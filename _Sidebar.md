@@ -1,1 +1,3 @@
-test
+**Reference**
+
+* initializeModConfig()
