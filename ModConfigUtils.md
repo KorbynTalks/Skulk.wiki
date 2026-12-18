@@ -1,6 +1,8 @@
 ModConfigUtils is a custom library used by Skulk for its config files. You can import it to any class by putting this at the very top:
 `import me.korbyntalks.modConfigUtils.*;`
 
+As far as I know of, this is the only library available that runs on Indev 20100223 that allows you to read, write, and create config files easily.
+
 
 ## Making your first Config File
 ### Preparation
