@@ -71,9 +71,30 @@ public static String sensitivity = new Value().ConfValue("Sensitivity", 0.25);
 
 public static void initializeConfig() throws IOException {
      if(!modConfigUtils.ConfigValueExists(sensitivity, "myModName")) {
-          modConfigUtils.CreateConfigValue(sensitivity, "myModName");
+          /* -> */ modConfigUtils.CreateConfigValue(sensitivity, "myModName"); /* <- */
      } else {
           sensitivity = modConfigUtils.ReadConfigValue(sensitivity, "myModName");
+     }
+}
+```
+
+### ReadConfigValue(String value, String modName)
+Reads a value from the Mod's Config file.
+This returns the full line from the Config file, so you will have to remove the "name" from the value manually. For example, You call ReadConfigValue() for your value "sensitivity", which in the file is set to 0.25. It will bring back this:
+`Sensitivity: 0.25`
+Then you do something like
+`Double.parseDouble(sensitivity.replaceAll("[^0-9.]", ""));`
+to get rid of the name from the beginning so you can use the value as an actual Double.
+
+Example Usage:
+```
+public static String sensitivity = new Value().ConfValue("Sensitivity", 0.25);
+
+public static void initializeConfig() throws IOException {
+     if(!modConfigUtils.ConfigValueExists(sensitivity, "myModName")) {
+          modConfigUtils.CreateConfigValue(sensitivity, "myModName");
+     } else {
+          sensitivity = /* -> */ modConfigUtils.ReadConfigValue(sensitivity, "myModName"); /* <- */
      }
 }
 ```
