@@ -4,13 +4,13 @@
 ### modConfigUtils.java
 **Voids**
 * [initializeModConfig()](https://github.com/KorbynTalks/Skulk/wiki/ModConfigUtils#initializemodconfigstring-modname)
-* [CreateConfigValue()](https://github.com/KorbynTalks/Skulk/wiki/ModConfigUtils#createconfigvaluestring-value-string-modname)
-* [ReadConfigValue()](https://github.com/KorbynTalks/Skulk/wiki/ModConfigUtils#readconfigvaluestring-value-string-modname)
-* [WriteConfigValue()](https://github.com/KorbynTalks/Skulk/wiki/ModConfigUtils#writeconfigvaluestring-value-object-newvalue-string-modname)
+* [createConfigValue()](https://github.com/KorbynTalks/Skulk/wiki/ModConfigUtils#createconfigvaluestring-value-string-modname)
+* [readConfigValue()](https://github.com/KorbynTalks/Skulk/wiki/ModConfigUtils#readconfigvaluestring-value-string-modname)
+* [writeConfigValue()](https://github.com/KorbynTalks/Skulk/wiki/ModConfigUtils#writeconfigvaluestring-value-object-newvalue-string-modname)
 
 **Booleans**
 
-* [ConfigValueExists()](https://github.com/KorbynTalks/Skulk/wiki/ModConfigUtils#configvalueexistsstring-value-string-modname)
+* [configValueExists()](https://github.com/KorbynTalks/Skulk/wiki/ModConfigUtils#configvalueexistsstring-value-string-modname)
 ### Value.java
 **Strings**
 
