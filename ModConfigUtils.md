@@ -6,13 +6,13 @@ As far as I know of, this is the only library available that runs on Indev 20100
 
 ## Making your first Config File
 ### Preparation
-Firstly, create a new class anywhere in your project tree. It can be named whatever you want. For simplicity, we will go with Config.java.
+Firstly, create a new class anywhere in your project tree. It can be named whatever you want. For simplicity, we will go with `Config.java`.
 
-Inside your newly created class, start by making a new static String variable and assign a new ConfValue() to it. Be sure to import modConfigUtils.Value first.
+Inside your newly created class, start by making a new static String variable and assign a new `ConfValue()` to it. Be sure to import modConfigUtils.Value first.
 ```
 public static String myCoolConfigValue = new Value().ConfValue("myCoolConfigValue", 1);
 ```
-Lets break down what we just put in. We declare a new static String with the name "myCoolConfigValue", standard stuff. Then we assign a new Value().ConfValue() with the name set to "myCoolConfigValue" and the base value set to "1" which will default to an integer. You can put in Doubles or Floats as well if desired.
+Lets break down what we just put in. We declare a new static String with the name "myCoolConfigValue", standard stuff. Then we assign a new `Value().ConfValue()` with the name set to "myCoolConfigValue" and the base value set to `1` which will default to an integer. You can put in Doubles or Floats as well if desired.
 
 ### Creating the Config File
 Once that is done, we create a new method that we run as soon as our mod starts up. Lets do that real quick;
@@ -29,7 +29,7 @@ public static void initializeConfig() throws IOException {
 ```
 Now what in the world did we just put in? Well let me break it down for you 🕺 wait...no, not that kind of break down.
 
-Firstly we create a new static void called "initializeConfig", which throws an IOException if that is thrown at any point for whatever reason. Then we run a method from Mod Config Utils called `initializeModConfig()`, this simply creates your config file inside your Minecraft instances Config folder if it doesn't exist. Then we run an if statement checking if our config value exists inside our config file, if it doesn't create it, otherwise read what is in the config file already and put what is read in our variable.
+Firstly we create a new static void called "initializeConfig", which throws an `IOException` if that is thrown at any point for whatever reason. Then we run a method from ModConfigUtils called [`initializeModConfig()`](https://github.com/KorbynTalks/Skulk/wiki/ModConfigUtils#initializemodconfigstring-modname), this simply creates your config file inside your Minecraft instances Config folder if it doesn't exist. Then we run an if statement checking if our config value exists inside our config file, if it doesn't create it, otherwise read what is in the config file already and put what is read in our variable.
 
 Now we just run this new method inside our mods `onInitialize()` method in our initialization class...
 ```
@@ -41,7 +41,7 @@ public void onInitialize() {
      }
 }
 ```
-...and we should be good to go! Once you start your game a new file will appear inside your Config folder with your new Config value we added earlier. And we should be able to change it in the file (for example, from 1 to 256) and read it using `ReadConfigValue()` and it will show the new value we set in the file (including the text, but we can just filter it and only leave out decimals and numbers).
+...and we should be good to go! Once you start your game a new file will appear inside your Config folder with your new Config value we added earlier. And we should be able to change it in the file (for example, from 1 to 256) and read it using [`ReadConfigValue()`](https://github.com/KorbynTalks/Skulk/wiki/ModConfigUtils#readconfigvaluestring-value-string-modname) and it will show the new value we set in the file (including the text, but we can just filter it and only leave out decimals and numbers).
 
 ## Reference
 ### initializeModConfig(String modName)
