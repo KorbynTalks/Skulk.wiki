@@ -14,6 +14,7 @@ public static String myCoolConfigValue = new Value().ConfValue("myCoolConfigValu
 ```
 Lets break down what we just put in. We declare a new static String with the name "myCoolConfigValue", standard stuff. Then we assign a new Value().ConfValue() with the name set to "myCoolConfigValue" and the base value set to "1" which will default to an integer. You can put in Doubles or Floats as well if desired.
 
+### Creating the Config File
 Once that is done, we create a new method that we run as soon as our mod starts up. Lets do that real quick;
 ```
 public static void initializeConfig() throws IOException {
