@@ -39,3 +39,7 @@ public void onInitialize() {
 }
 ```
 ...and we should be good to go! Once you start your game a new file will appear inside your Config folder with your new Config value we added earlier. And we should be able to change it in the file (for example, from 1 to 256) and read it using `ReadConfigValue()` and it will show the new value we set in the file (including the text, but we can just filter it and only leave out decimals and numbers).
+
+## Reference
+### initializeModConfig(String modName)
+Creates a new Config file with your mods name (if it doesn't exist).
