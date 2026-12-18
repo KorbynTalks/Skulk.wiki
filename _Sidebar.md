@@ -2,7 +2,7 @@
 
 ## modConfigUtils
 ### modConfigUtils.java
-**Methods**
+**Voids**
 * [initializeModConfig()](https://github.com/KorbynTalks/Skulk/wiki/ModConfigUtils#initializemodconfigstring-modname)
 * [CreateConfigValue()](https://github.com/KorbynTalks/Skulk/wiki/ModConfigUtils#createconfigvaluestring-value-string-modname)
 * [ReadConfigValue()](https://github.com/KorbynTalks/Skulk/wiki/ModConfigUtils#readconfigvaluestring-value-string-modname)
