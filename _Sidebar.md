@@ -14,12 +14,12 @@
 
 ## Skulk
 ### utils.BlockFaces.java
-* BOTTOM
-* TOP
-* NORTH
-* SOUTH
-* WEST
-* EAST
+* _BOTTOM_
+* _TOP_
+* _NORTH_
+* _SOUTH_
+* _WEST_
+* _EAST_
 * faceTowardsPlayer()
 ### utils.PlayerDirection.java
 * direction()
