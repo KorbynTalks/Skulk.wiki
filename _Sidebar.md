@@ -14,11 +14,11 @@
 ### Value.java
 **Strings**
 
-* ConfValue()
+* [ConfValue()](https://github.com/KorbynTalks/Skulk/wiki/ModConfigUtils#confvaluestring-valuename-doublefloatint-basevalue)
 ### utils.WorkingDirectory.java
 
 **Paths**
-* Get()
+* [Get()](https://github.com/KorbynTalks/Skulk/wiki/ModConfigUtils#get)
 
 ## Skulk
 ### utils.BlockFaces.java
