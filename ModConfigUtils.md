@@ -42,7 +42,7 @@ public void onInitialize() {
 
 ## Reference
 ### initializeModConfig(String modName)
-Creates a new Config file with your mods name (if it doesn't exist). Example usage:
+Creates a new Config file inside the Minecraft instances Config directory with your mods name (if it doesn't exist). Example usage:
 ```
 public static void initializeConfig() throws IOException {
      modConfigUtils.initializeModConfig("myModName");
