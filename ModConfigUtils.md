@@ -122,7 +122,7 @@ public static double GrabSensitivity() {
 Sets a new value to the existing value you wish to change.
 This sets a new value to the Config value you specified. For example, you want to change the value "Improved Mouse Control" from what it was before (lets say it was 1) to 0, and you have your value stored in a variable called "improvedMouse".
 You can do so by doing something like this:
-WriteConfigValue(improvedMouse, 0, YourMod.MOD_ID)
+`WriteConfigValue(improvedMouse, 0, YourMod.MOD_ID)`
 
 This is useful for in-game Config screens.
 Please note, you may have to run `ReadConfigValue(value, modName)` for your value again to see the changes.
