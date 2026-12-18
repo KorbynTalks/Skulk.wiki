@@ -10,7 +10,7 @@ Inside your newly created class, start by making a new static String variable an
 ```
 public static String myCoolConfigValue = new Value().ConfValue("myCoolConfigValue", 1);
 ```
-Lets break down what we just put in. We declare a new static String with the name "myCoolConfigValue", standard stuff. Then we assign a new Value().ConfValue() with the name set to "myCoolConfigValue" and the base value set to "1" which will default to an integer. You can put in Doubles, and Floats as well if desired.
+Lets break down what we just put in. We declare a new static String with the name "myCoolConfigValue", standard stuff. Then we assign a new Value().ConfValue() with the name set to "myCoolConfigValue" and the base value set to "1" which will default to an integer. You can put in Doubles or Floats as well if desired.
 
 Once that is done, we create a new method that we run as soon as our mod starts up. Lets do that real quick;
 ```
