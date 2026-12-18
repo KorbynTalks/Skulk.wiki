@@ -44,6 +44,7 @@ public void onInitialize() {
 ...and we should be good to go! Once you start your game a new file will appear inside your Config folder with your new Config value we added earlier. And we should be able to change it in the file (for example, from 1 to 256) and read it using [`ReadConfigValue()`](https://github.com/KorbynTalks/Skulk/wiki/ModConfigUtils#readconfigvaluestring-value-string-modname) and it will show the new value we set in the file (including the text, but we can just filter it and only leave out decimals and numbers).
 
 ## Reference
+#### modConfigUtils.java
 ### initializeModConfig(String modName)
 Creates a new Config file inside the Minecraft instances Config directory with your mods name (if it doesn't exist). 
 
@@ -164,3 +165,16 @@ public static void initializeConfig() throws IOException {
      }
 }
 ```
+
+#### Value.java
+### ConfValue(String valueName, double/float/int baseValue)
+Simply returns a String with your values name and base value with some formatting so that it can be used easily with ModConfigUtils methods.
+
+Example Usage:
+```
+public static String sensitivity = new Value().ConfValue("Sensitivity", 0.25);
+```
+
+#### utils.WorkingDirectory.java
+### Get()
+Returns Minecraft's current working directory as a Path.
