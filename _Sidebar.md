@@ -3,7 +3,7 @@
 ## modConfigUtils
 ### modConfigUtils.java
 * [initializeModConfig()](https://github.com/KorbynTalks/Skulk/wiki/ModConfigUtils#initializemodconfigstring-modname)
-* CreateConfigValue()
+* [CreateConfigValue()](https://github.com/KorbynTalks/Skulk/wiki/ModConfigUtils#createconfigvaluestring-value-string-modname)
 * ReadConfigValue()
 * WriteConfigValue()
 * ConfigValueExists()
