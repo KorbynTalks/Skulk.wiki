@@ -20,10 +20,10 @@ Once that is done, we create a new method that we run as soon as our mod starts 
 public static void initializeConfig() throws IOException {
      modConfigUtils.initializeModConfig("myModName");
 
-     if(!modConfigUtils.ConfigValueExists(myCoolConfigValue, "myModName")) {
-          modConfigUtils.CreateConfigValue(myCoolConfigValue, "myModName");
+     if(!modConfigUtils.configValueExists(myCoolConfigValue, "myModName")) {
+          modConfigUtils.createConfigValue(myCoolConfigValue, "myModName");
      } else {
-          myCoolConfigValue = modConfigUtils.ReadConfigValue(myCoolConfigValue, "myModName");
+          myCoolConfigValue = modConfigUtils.readConfigValue(myCoolConfigValue, "myModName");
      }
 }
 ```
@@ -41,7 +41,7 @@ public void onInitialize() {
      }
 }
 ```
-...and we should be good to go! Once you start your game a new file will appear inside your Config folder with your new Config value we added earlier. And we should be able to change it in the file (for example, from 1 to 256) and read it using [`ReadConfigValue()`](https://github.com/KorbynTalks/Skulk/wiki/ModConfigUtils#readconfigvaluestring-value-string-modname) and it will show the new value we set in the file (including the text, but we can just filter it and only leave out decimals and numbers).
+...and we should be good to go! Once you start your game a new file will appear inside your Config folder with your new config value we added earlier. And we should be able to change it in the file (for example, from 1 to 256) and read it using [`readConfigValue()`](https://github.com/KorbynTalks/Skulk/wiki/ModConfigUtils#readconfigvaluestring-value-string-modname) and it will show the new value we set in the file (including the text, but we can just filter it and only leave out decimals and numbers).
 
 ## Reference
 #### modConfigUtils.java
@@ -64,25 +64,25 @@ public void onInitialize() {
 }
 ```
 
-### CreateConfigValue(String value, String modName)
-Creates a Config value. If it already exists inside the Config file, it will do nothing, however you should probably check if it is there with ConfigValueExists(value, modName) to prevent Log Spam.
+### createConfigValue(String value, String modName)
+Creates a Config value. If it already exists inside the Config file, it will do nothing, however you should probably check if it is there with configValueExists(value, modName) to prevent Log Spam.
 
 Example Usage:
 ```
 public static String sensitivity = new Value().ConfValue("Sensitivity", 0.25);
 
 public static void initializeConfig() throws IOException {
-     if(!modConfigUtils.ConfigValueExists(sensitivity, "myModName")) {
-          /* -> */ modConfigUtils.CreateConfigValue(sensitivity, "myModName"); /* <- */
+     if(!modConfigUtils.configValueExists(sensitivity, "myModName")) {
+          /* -> */ modConfigUtils.createConfigValue(sensitivity, "myModName"); /* <- */
      } else {
-          sensitivity = modConfigUtils.ReadConfigValue(sensitivity, "myModName");
+          sensitivity = modConfigUtils.readConfigValue(sensitivity, "myModName");
      }
 }
 ```
 
-### ReadConfigValue(String value, String modName)
+### readConfigValue(String value, String modName)
 Reads a value from the Mod's Config file.
-This returns the full line from the Config file, so you will have to remove the "name" from the value manually. For example, You call ReadConfigValue() for your value "sensitivity", which in the file is set to 0.25. It will bring back this:
+This returns the full line from the Config file, so you will have to remove the "name" from the value manually. For example, You call readConfigValue() for your value "sensitivity", which in the file is set to 0.25. It will bring back this:
 `Sensitivity: 0.25`
 Then you do something like
 `Double.parseDouble(sensitivity.replaceAll("[^0-9.]", ""));`
@@ -93,15 +93,15 @@ Example Usage:
 public static String sensitivity = new Value().ConfValue("Sensitivity", 0.25);
 
 public static void initializeConfig() throws IOException {
-     if(!modConfigUtils.ConfigValueExists(sensitivity, "myModName")) {
-          modConfigUtils.CreateConfigValue(sensitivity, "myModName");
+     if(!modConfigUtils.configValueExists(sensitivity, "myModName")) {
+          modConfigUtils.createConfigValue(sensitivity, "myModName");
      } else {
-          sensitivity = /* -> */ modConfigUtils.ReadConfigValue(sensitivity, "myModName"); /* <- */
+          sensitivity = /* -> */ modConfigUtils.readConfigValue(sensitivity, "myModName"); /* <- */
      }
 }
 ```
 ```
-public static double GrabSensitivity() {
+public static double grabSensitivity() {
         double finalValue;
 
         try {
@@ -120,28 +120,28 @@ public static double GrabSensitivity() {
     }
 ```
 
-### WriteConfigValue(String value, Object newValue, String modName)
+### writeConfigValue(String value, Object newValue, String modName)
 Sets a new value to the existing value you wish to change.
 This sets a new value to the Config value you specified. For example, you want to change the value "Improved Mouse Control" from what it was before (lets say it was 1) to 0, and you have your value stored in a variable called "improvedMouse".
 You can do so by doing something like this:
-`WriteConfigValue(improvedMouse, 0, YourMod.MOD_ID)`
+`writeConfigValue(improvedMouse, 0, YourMod.MOD_ID)`
 
 This is useful for in-game Config screens.
-Please note, you may have to run `ReadConfigValue(value, modName)` for your value again to see the changes.
+Please note, you may have to run `readConfigValue(value, modName)` for your value again to see the changes.
 
 Example Usage:
 ```
 private void toggleIntConfig(int confSettingInt, String confSetting) {
         if(confSettingInt == 0) {
             try {
-                /* -> */ modConfigUtils.WriteConfigValue(confSetting, 1, YourMod.MOD_ID); /* <- */
+                /* -> */ modConfigUtils.writeConfigValue(confSetting, 1, YourMod.MOD_ID); /* <- */
                 Config.initializeConfig();
             } catch (IOException e) {
                 throw new RuntimeException(e);
             }
         } else {
             try {
-                /* -> */ modConfigUtils.WriteConfigValue(confSetting, 0, YourMod.MOD_ID); /* <- */
+                /* -> */ modConfigUtils.writeConfigValue(confSetting, 0, YourMod.MOD_ID); /* <- */
                 Config.initializeConfig();
             } catch (IOException e) {
                 throw new RuntimeException(e);
@@ -150,7 +150,7 @@ private void toggleIntConfig(int confSettingInt, String confSetting) {
     }
 ```
 
-### ConfigValueExists(String value, String modName)
+### configValueExists(String value, String modName)
 Checks if a Config value exists inside the Config file.
 
 Example Usage:
@@ -158,10 +158,10 @@ Example Usage:
 public static String sensitivity = new Value().ConfValue("Sensitivity", 0.25);
 
 public static void initializeConfig() throws IOException {
-     if(/* -> */ !modConfigUtils.ConfigValueExists(sensitivity, "myModName") /* <- */) {
-          modConfigUtils.CreateConfigValue(sensitivity, "myModName");
+     if(/* -> */ !modConfigUtils.configValueExists(sensitivity, "myModName") /* <- */) {
+          modConfigUtils.createConfigValue(sensitivity, "myModName");
      } else {
-          sensitivity = modConfigUtils.ReadConfigValue(sensitivity, "myModName");
+          sensitivity = modConfigUtils.readConfigValue(sensitivity, "myModName");
      }
 }
 ```
