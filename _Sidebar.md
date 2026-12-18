@@ -1,4 +1,4 @@
-# Reference
+# Quick Reference
 
 ## modConfigUtils
 ### modConfigUtils.java
